@@ -1,0 +1,104 @@
+{
+  "version": 2,
+  "cmakeMinimumRequired": { "major": 3, "minor": 19, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "debug-windows",
+      "displayName": "Debug (g++ + Ninja) - Windows",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "VCPKG_TARGET_TRIPLET": "x64-mingw-dynamic",
+        "CMAKE_CXX_FLAGS_DEBUG": "-g -O0",
+        "CMAKE_C_FLAGS_DEBUG": "-g -O0"
+      }
+    },
+    {
+      "name": "debug-linux",
+      "displayName": "Debug (g++ + Ninja) - Linux",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "VCPKG_TARGET_TRIPLET": "x64-linux",
+        "CMAKE_CXX_FLAGS_DEBUG": "-g -O0",
+        "CMAKE_C_FLAGS_DEBUG": "-g -O0"
+      }
+    },
+    {
+      "name": "debug-macos",
+      "displayName": "Debug (g++ + Ninja) - macOS",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "VCPKG_TARGET_TRIPLET": "x64-osx",
+        "CMAKE_CXX_FLAGS_DEBUG": "-g -O0",
+        "CMAKE_C_FLAGS_DEBUG": "-g -O0"
+      }
+    },
+    {
+      "name": "release-windows",
+      "displayName": "Release (g++ + Ninja) - Windows",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "VCPKG_TARGET_TRIPLET": "x64-mingw-dynamic",
+        "CMAKE_CXX_FLAGS_RELEASE": "-O3",
+        "CMAKE_C_FLAGS_RELEASE": "-O3"
+      }
+    },
+    {
+      "name": "release-linux",
+      "displayName": "Release (g++ + Ninja) - Linux",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "VCPKG_TARGET_TRIPLET": "x64-linux",
+        "CMAKE_CXX_FLAGS_RELEASE": "-O3",
+        "CMAKE_C_FLAGS_RELEASE": "-O3"
+      }
+    },
+    {
+      "name": "release-macos",
+      "displayName": "Release (g++ + Ninja) - macOS",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "VCPKG_TARGET_TRIPLET": "x64-osx",
+        "CMAKE_CXX_FLAGS_RELEASE": "-O3",
+        "CMAKE_C_FLAGS_RELEASE": "-O3"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "debug-windows", "configurePreset": "debug-windows" },
+    { "name": "debug-linux", "configurePreset": "debug-linux" },
+    { "name": "debug-macos", "configurePreset": "debug-macos" },
+    { "name": "release-windows", "configurePreset": "release-windows" },
+    { "name": "release-linux", "configurePreset": "release-linux" },
+    { "name": "release-macos", "configurePreset": "release-macos" }
+  ]
+}

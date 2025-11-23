@@ -1,4 +1,5 @@
 #include "Connect4.h"
+#include "Engine.h"
 
 
 Connect4::Connect4()
@@ -135,8 +136,10 @@ bool Connect4::checkWinAt(int row, int col, Cell player) const
     return false;
 }
 
-void Connect4::draw(SDL_Renderer* renderer, int col)
+void Connect4::draw(Engine& engine, int col)
 {
+    SDL_Renderer* renderer = engine.getRenderer();
+
     for (int i = 0; i < rows; i++)
     {
         for (int j = 0; j < cols; j++)
@@ -144,5 +147,47 @@ void Connect4::draw(SDL_Renderer* renderer, int col)
             filledCircleColor(renderer, j * 100+50, i * 100+50, 35, static_cast<Uint32>(getCell(i, j)));
         }
     }
-    filledCircleColor(renderer, col * 100+50, 50, 35, static_cast<Uint32>(getCurrentPlayer()));
+
+    // Draw preview token (semi-transparent) at the row it would land, if game is ongoing
+    const Cell winner = checkWinner();
+    const bool ongoing = (winner == EMPTY) && !isFull();
+    if (ongoing && col >= 0 && col < cols)
+    {
+        int previewRow = -1;
+        for (int r = rows - 1; r >= 0; --r)
+        {
+            if (board[r][col] == EMPTY)
+            {
+                previewRow = r;
+                break;
+            }
+        }
+
+        if (previewRow != -1)
+        {
+            SDL_Color color = {255, 0, 0, 255};
+            if (getCurrentPlayer() == YELLOW) { color = {255, 255, 0, 255}; }
+            engine.drawDisc(col * 100 + 50, previewRow * 100 + 50, 35, color, 128);
+        }
+    }
+
+    // Draw separating line at y=600
+    {
+        int w = 0, h = 0;
+        engine.getOutputSize(w, h);
+        engine.drawLine(0, 600, w, 600, {0, 0, 0, 255});
+    }
+
+    // Draw status text
+    {
+        std::string status;
+        if (winner == RED) status = "Red wins! Press R to reset.";
+        else if (winner == YELLOW) status = "Yellow wins! Press R to reset.";
+        else if (!ongoing) status = "Tie game! Press R to reset.";
+        else status = (getCurrentPlayer() == RED) ? "Red's turn" : "Yellow's turn";
+
+        engine.drawText(status, 350, 650, {255, 255, 255, 255});
+    }
 }
+
+

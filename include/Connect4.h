@@ -3,6 +3,8 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL2_gfxPrimitives.h>
 
+class Engine;
+
 class Connect4
 {
 public:
@@ -39,7 +41,7 @@ public:
     int getRows() const { return rows; }
     int getCols() const { return cols; }
 
-    void draw(SDL_Renderer* renderer, int col);
+    void draw(Engine& engine, int col);
     
 private:
     static const int rows = 6;
@@ -50,4 +52,5 @@ private:
     // Helper function to check if there's a winner at a specific position
     bool checkWinAt(int row, int col, Cell player) const;
 };
+
 

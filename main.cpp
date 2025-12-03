@@ -1,3 +1,5 @@
+#include <SDL2/SDL_render.h>
+#include <SDL2/SDL_surface.h>
 #include <iostream>
 #include <limits>
 #include "game.h"
@@ -10,9 +12,25 @@ int main(int argc, char** argv) {
     if (SDL_Init(SDL_INIT_EVERYTHING) != 0) {
         printf("Error Initializing SDL: %s\n", SDL_GetError());
     }
-    SDL_Window* win = SDL_CreateWindow("Ricochet Robots", SDL_WINDOWPOS_CENTERED,
-                                                          SDL_WINDOWPOS_CENTERED,
-                                                          1000, 1000, 0);
+    SDL_Window* window = SDL_CreateWindow("Ricochet Robots", SDL_WINDOWPOS_CENTERED,
+                                                             SDL_WINDOWPOS_CENTERED,
+                                                             800, 600,
+                                                             SDL_WINDOW_SHOWN);
+
+    SDL_Renderer* renderer = SDL_CreateRenderer(
+        window, -1, SDL_RENDERER_ACCELERATED
+    );
+
+    bool running=true;
+    SDL_Event event;
+
+    while  (running) {
+        if (event.type == SDL_QUIT) {
+            running = false;
+        }
+    }
+
+
 
     int menuOption;
 

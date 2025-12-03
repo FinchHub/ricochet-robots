@@ -31,7 +31,7 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    TTF_Font* font = TTF_OpenFont("assets/blocky.ttf", 48);
+    TTF_Font* font = TTF_OpenFont("assets/blocky.ttf", 42);
     if (!font) {
         std::cerr << "Font failed to load! " << TTF_GetError() << "\n";
     }
@@ -85,9 +85,9 @@ int main(int argc, char** argv) {
             SDL_Rect playButton = {50, 400, 200, 100};
             SDL_RenderFillRect(renderer, &playButton);
             
-            SDL_Surface* playSurface = TTF_RenderText_Blended(font, "Play", {255, 255, 255, 0});
+            SDL_Surface* playSurface = TTF_RenderText_Blended(font, "Play", {0, 0, 0, 255});
             SDL_Texture* playTexture = SDL_CreateTextureFromSurface(renderer, playSurface);
-            SDL_Rect playTextRect = {playButton.x + 60, playButton.y + 20, playSurface->w, playSurface->h};
+            SDL_Rect playTextRect = {playButton.x + 10, playButton.y + 20, playSurface->w, playSurface->h};
             SDL_RenderCopy(renderer, playTexture, NULL, &playTextRect);
             SDL_DestroyTexture(playTexture);
             SDL_FreeSurface(playSurface);
@@ -98,6 +98,13 @@ int main(int argc, char** argv) {
             SDL_SetRenderDrawColor(renderer, 255, 255, 255, 0);
             SDL_Rect exitButton = {550, 400, 200, 100};
             SDL_RenderFillRect(renderer, &exitButton);
+            SDL_Surface* exitSurface = TTF_RenderText_Blended(font, "Exit", {0, 0, 0, 255});
+            SDL_Texture* exitTexture = SDL_CreateTextureFromSurface(renderer, exitSurface);
+            SDL_Rect exitTextRect = {exitButton.x + 20, exitButton.y + 20, exitSurface->w, exitSurface->h};
+            SDL_RenderCopy(renderer, exitTexture, NULL, &exitTextRect);
+            SDL_DestroyTexture(exitTexture);
+            SDL_FreeSurface(exitSurface);
+            
 
 
            

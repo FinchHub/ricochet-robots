@@ -53,6 +53,12 @@ int main(int argc, char** argv) {
             SDL_RenderFillRect(renderer, &playButton);
 
 
+            //Exit button
+            SDL_SetRenderDrawColor(renderer, 255, 255, 255, 0);
+            SDL_Rect exitButton = {550, 400, 200, 100};
+            SDL_RenderFillRect(renderer, &exitButton);
+
+           
             SDL_RenderPresent(renderer);
         }
     }

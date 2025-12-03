@@ -6,6 +6,12 @@
 #include "game.h"
 #include <SDL2/SDL.h>
 
+enum ProgramState {
+    MENU,
+    GAME,
+    EXITING
+};
+
 int main(int argc, char** argv) {
     const int WINDOW_WIDTH = 640;
     const int WINDOW_HEIGHT = 640;
@@ -22,6 +28,7 @@ int main(int argc, char** argv) {
         window, -1, SDL_RENDERER_ACCELERATED
     );
 
+    ProgramState state = MENU;
     bool running=true;
     SDL_Event event;
 
@@ -32,24 +39,31 @@ int main(int argc, char** argv) {
             }
         }
 
-        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-        SDL_RenderClear(renderer);
+        if (state == MENU && event.type == SDL_MOUSEBUTTONDOWN) {
+            int mx = event.button.x;
+            int my = event.button.y;
+        }
 
-        SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
-        SDL_Rect rect = {350, 250, 100, 100};
-        SDL_RenderFillRect(renderer, &rect);
+        // Actual rendering for the buttons
+        
+        if (state == MENU) {
+            //play button
+            SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
+            SDL_Rect playButton = {150, 200, 300, 100};
+            SDL_RenderFillRect(renderer, &playButton);
 
-        SDL_RenderPresent(renderer);
+
+            SDL_RenderPresent(renderer);
+        }
     }
 
-        //CLEANUP, put code in between this 
-        SDL_DestroyRenderer(renderer);
-        SDL_DestroyWindow(window);
-        SDL_Quit();
+    //CLEANUP, put code in between this 
+    SDL_DestroyRenderer(renderer);
+    SDL_DestroyWindow(window);
+    SDL_Quit();
 
-        return 0;
-    }
-
+    return 0;
+}
 
     //Code down here aint gonna work until we move it into main
 /*

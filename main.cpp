@@ -59,6 +59,17 @@ int main(int argc, char** argv) {
         if (state == MENU && event.type == SDL_MOUSEBUTTONDOWN) {
             int mx = event.button.x;
             int my = event.button.y;
+
+
+            //click states for play button and exit button
+            //play button
+            if (mx >=50 && mx <=250 && my >=200 && my <=500) {
+                state = GAME;
+            }
+
+            if (mx >= 550 && mx <=750 && my >=400 && my <=500) {
+                running = false;
+            }
         }
 
         if (state == MENU) {
@@ -110,6 +121,14 @@ int main(int argc, char** argv) {
            
             SDL_RenderPresent(renderer);
         }
+
+        if (state == GAME) {
+            SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+            SDL_RenderClear(renderer);
+
+            SDL_RenderPresent(renderer);
+
+        }   
     }
 
     //CLEANUP, put code in between this 

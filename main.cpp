@@ -26,7 +26,6 @@ int main(int argc, char** argv) {
                                                              800, 600,
                                                              SDL_WINDOW_SHOWN);
     
-    //All the stuff for loading the font
     if (TTF_Init() != 0) {
         std::cerr << "TTF_Init Error: " << TTF_GetError() << "\n";
         return 1;
@@ -87,13 +86,12 @@ int main(int argc, char** argv) {
         int my = event.button.y;
 
 
-        //click states for play button and exit button
-        //play button
+        //play button mouse-click func
         if (mx >=50 && mx <=250 && my >=200 && my <=500) {
             state = GAME;
         }
 
-        // exit button
+        // exit button mouse-click func
         if (mx >= 550 && mx <=750 && my >=400 && my <=500) {
             running = false;
         }
@@ -192,8 +190,6 @@ int main(int argc, char** argv) {
         }
     }
 
-
-    //CLEANUP, put code in between this 
     TTF_CloseFont(scoreFont);
     TTF_CloseFont(font);
     TTF_Quit();
@@ -204,88 +200,3 @@ int main(int argc, char** argv) {
     return 0;
 }
 
-    //Code down here aint gonna work until we move it into main
-/*
- *
- *
- * ******************COMPLETED********************
-    int menuOption;
-
-    std::cout << "==== OBJECTIVE ====\n"
-              << "This is a modified, simplified version of\n"
-              << "Ricochet Robots where each player must try\n"
-              << "to collect more chips (C) than the other player.\n"
-              << "The player with more chips wins.\n\n";
-
-    while (true) {
-        std::cout << "===== RICOCHET ROBOTS =====\n"
-                  << "1. Play\n"
-                  << "2. Exit\n"
-                  << "Make a choice (1-2): ";
-
-        if (std::cin.eof()) {
-            std::cout << "\nEOF detected. Exiting.\n";
-            return 0;
-        }
-
-        if (!(std::cin >> menuOption)) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "INVALID MENU OPTION. Enter '1' or '2'.\n";
-            continue;
-        }
-
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-*******************************************************
-
-
-
-
-        if (menuOption == 1) {
-            Game game;
-
-            while (game.status() == ONGOING) {
-                game.display();
-                game.gameTurn();
-            }
-
-            game.display(); 
-             Status finalStatus = game.status();
-            switch (finalStatus) {
-                case PLAYER_1_WINS:
-                    std::cout << "Player 1 (X) wins!\n";
-                    break;
-                case PLAYER_2_WINS:
-                    std::cout << "Player 2 (O) wins!\n";
-                    break;
-                case DRAW:
-                    std::cout << "The game is a draw!\n";
-                    break;
-                default:
-                    break;
-            }
-
-            while (true) {
-                char playAgain;
-                std::cout << "\nPlay again? (Y/N): ";
-                if (!(std::cin >> playAgain)) {
-                    std::cin.clear();
-                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-                    continue;
-                }
-
-                if (playAgain == 'Y' || playAgain == 'y') {
-                    break; 
-                } else if (playAgain == 'N' || playAgain == 'n') {
-                    return 0;
-                }
-            }
-
-        } else if (menuOption == 2) {
-            return 0;
-        } else {
-            std::cout << "INVALID MENU OPTION. Enter '1' or '2'.\n";
-        }
-    }
-}
-*/

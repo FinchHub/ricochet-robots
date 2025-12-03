@@ -1,3 +1,4 @@
+#include <SDL2/SDL_events.h>
 #include <SDL2/SDL_render.h>
 #include <SDL2/SDL_surface.h>
 #include <iostream>
@@ -25,13 +26,33 @@ int main(int argc, char** argv) {
     SDL_Event event;
 
     while  (running) {
-        if (event.type == SDL_QUIT) {
-            running = false;
+        while (SDL_PollEvent(&event)) {
+            if (event.type == SDL_QUIT) {
+                running = false;
+            }
         }
+
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+        SDL_RenderClear(renderer);
+
+        SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
+        SDL_Rect rect = {350, 250, 100, 100};
+        SDL_RenderFillRect(renderer, &rect);
+
+        SDL_RenderPresent(renderer);
+    }
+
+        //CLEANUP, put code in between this 
+        SDL_DestroyRenderer(renderer);
+        SDL_DestroyWindow(window);
+        SDL_Quit();
+
+        return 0;
     }
 
 
-
+    //Code down here aint gonna work until we move it into main
+/*
     int menuOption;
 
     std::cout << "==== OBJECTIVE ====\n"
@@ -107,4 +128,4 @@ int main(int argc, char** argv) {
         }
     }
 }
-
+*/

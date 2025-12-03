@@ -10,6 +10,7 @@
 enum ProgramState {
     MENU,
     GAME,
+    GAME_OVER,
     EXITING
 };
 
@@ -52,95 +53,148 @@ int main(int argc, char** argv) {
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_QUIT) {
                 running = false;
+
             }
-            if (event.type == SDL_KEYDOWN) {
-                switch (event.key.keysym.sym) {
-                    case SDLK_w: game.moveDir(UP); break;
-                    case SDLK_a: game.moveDir(LEFT); break;
-                    case SDLK_s: game.moveDir(DOWN); break;
-                    case SDLK_d: game.moveDir(RIGHT); break;
+            if (state == GAME) {
+                if (event.type == SDL_KEYDOWN) {
+                    switch (event.key.keysym.sym) {
+                        case SDLK_w: game.moveDir(UP); break;
+                        case SDLK_a: game.moveDir(LEFT); break;
+                        case SDLK_s: game.moveDir(DOWN); break;
+                        case SDLK_d: game.moveDir(RIGHT); break;
+                    }
+                    game.gameTurn();
+
+                    if (game.status() != ONGOING) {
+                        state = GAME_OVER;
+                    }
                 }
-                game.gameTurn();
-            }
-        }
-
-        if (state == MENU && event.type == SDL_MOUSEBUTTONDOWN) {
-            int mx = event.button.x;
-            int my = event.button.y;
-
-
-            //click states for play button and exit button
-            //play button
-            if (mx >=50 && mx <=250 && my >=200 && my <=500) {
-                state = GAME;
+            } else if (state == GAME_OVER) {
+                if (event.type == SDL_KEYDOWN) {
+                    if (event.key.keysym.sym == SDLK_y) {
+                        game = Game{};
+                        state = GAME;
+                    } else if (event.key.keysym.sym == SDLK_n) {
+                        running = false;
+                        }
+                    }
+                }
             }
 
-            if (mx >= 550 && mx <=750 && my >=400 && my <=500) {
-                running = false;
-            }
+
+    if (state == MENU && event.type == SDL_MOUSEBUTTONDOWN) {
+        int mx = event.button.x;
+        int my = event.button.y;
+
+
+        //click states for play button and exit button
+        //play button
+        if (mx >=50 && mx <=250 && my >=200 && my <=500) {
+            state = GAME;
         }
 
-        if (state == MENU) {
-            //Title
-            SDL_Surface* titleSurface = TTF_RenderText_Solid(font, "RICOCHET ROBOTS", {255, 255, 255, 0});
-            SDL_Texture* titleTexture = SDL_CreateTextureFromSurface(renderer, titleSurface);
-            SDL_FreeSurface(titleSurface);
-            
-            int tw, th;
-            SDL_QueryTexture(titleTexture, nullptr, nullptr, &tw, &th);
-
-            SDL_Rect titleRect = {
-                (800 - tw) / 2,
-                50,
-                tw,
-                th
-            };
-
-            SDL_RenderCopy(renderer, titleTexture, nullptr, &titleRect);
-            SDL_DestroyTexture(titleTexture);
-
-            //play button
-            SDL_SetRenderDrawColor(renderer, 255, 255, 255, 0);
-            SDL_Rect playButton = {50, 400, 200, 100};
-            SDL_RenderFillRect(renderer, &playButton);
-            
-            SDL_Surface* playSurface = TTF_RenderText_Blended(font, "Play", {0, 0, 0, 255});
-            SDL_Texture* playTexture = SDL_CreateTextureFromSurface(renderer, playSurface);
-            SDL_Rect playTextRect = {playButton.x + 10, playButton.y + 20, playSurface->w, playSurface->h};
-            SDL_RenderCopy(renderer, playTexture, NULL, &playTextRect);
-            SDL_DestroyTexture(playTexture);
-            SDL_FreeSurface(playSurface);
-            
-
-
-            //Exit button
-            SDL_SetRenderDrawColor(renderer, 255, 255, 255, 0);
-            SDL_Rect exitButton = {550, 400, 200, 100};
-            SDL_RenderFillRect(renderer, &exitButton);
-            SDL_Surface* exitSurface = TTF_RenderText_Blended(font, "Exit", {0, 0, 0, 255});
-            SDL_Texture* exitTexture = SDL_CreateTextureFromSurface(renderer, exitSurface);
-            SDL_Rect exitTextRect = {exitButton.x + 20, exitButton.y + 20, exitSurface->w, exitSurface->h};
-            SDL_RenderCopy(renderer, exitTexture, NULL, &exitTextRect);
-            SDL_DestroyTexture(exitTexture);
-            SDL_FreeSurface(exitSurface);
-            
-
-
-           
-            SDL_RenderPresent(renderer);
+        // exit button
+        if (mx >= 550 && mx <=750 && my >=400 && my <=500) {
+            running = false;
         }
-
-        if (state == GAME) {
-            SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-            SDL_RenderClear(renderer);
-
-            game.display(renderer, scoreFont);
-
-            SDL_RenderPresent(renderer);
-        }   
     }
 
+    if (state == MENU) {
+        //Title
+        SDL_Surface* titleSurface = TTF_RenderText_Solid(font, "RICOCHET ROBOTS", {255, 255, 255, 0});
+        SDL_Texture* titleTexture = SDL_CreateTextureFromSurface(renderer, titleSurface);
+        SDL_FreeSurface(titleSurface);
+        
+        int tw, th;
+        SDL_QueryTexture(titleTexture, nullptr, nullptr, &tw, &th);
+
+        SDL_Rect titleRect = {
+            (800 - tw) / 2,
+            50,
+            tw,
+            th
+        };
+
+        SDL_RenderCopy(renderer, titleTexture, nullptr, &titleRect);
+        SDL_DestroyTexture(titleTexture);
+
+        //play button
+        SDL_SetRenderDrawColor(renderer, 255, 255, 255, 0);
+        SDL_Rect playButton = {50, 400, 200, 100};
+        SDL_RenderFillRect(renderer, &playButton);
+        
+        SDL_Surface* playSurface = TTF_RenderText_Blended(font, "Play", {0, 0, 0, 255});
+        SDL_Texture* playTexture = SDL_CreateTextureFromSurface(renderer, playSurface);
+        SDL_Rect playTextRect = {playButton.x + 10, playButton.y + 20, playSurface->w, playSurface->h};
+        SDL_RenderCopy(renderer, playTexture, NULL, &playTextRect);
+        SDL_DestroyTexture(playTexture);
+        SDL_FreeSurface(playSurface);
+        
+
+
+        //Exit button
+        SDL_SetRenderDrawColor(renderer, 255, 255, 255, 0);
+        SDL_Rect exitButton = {550, 400, 200, 100};
+        SDL_RenderFillRect(renderer, &exitButton);
+        SDL_Surface* exitSurface = TTF_RenderText_Blended(font, "Exit", {0, 0, 0, 255});
+        SDL_Texture* exitTexture = SDL_CreateTextureFromSurface(renderer, exitSurface);
+        SDL_Rect exitTextRect = {exitButton.x + 20, exitButton.y + 20, exitSurface->w, exitSurface->h};
+        SDL_RenderCopy(renderer, exitTexture, NULL, &exitTextRect);
+        SDL_DestroyTexture(exitTexture);
+        SDL_FreeSurface(exitSurface);
+        
+
+
+       
+        SDL_RenderPresent(renderer);
+    }
+
+    if (state == GAME) {
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+        SDL_RenderClear(renderer);
+
+        game.display(renderer, scoreFont);
+        SDL_RenderPresent(renderer);
+    }
+
+    if (state == GAME_OVER) {
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+        SDL_RenderClear(renderer);
+
+        Status result = game.status();
+        const char* msg;
+
+        if (result == PLAYER_1_WINS) {
+            msg = "Player 1 Wins!";
+        } else if (result == PLAYER_2_WINS) {
+            msg = "Player 2 Wins!";
+        } else { msg = "Draw!"; }
+
+        SDL_Surface* surface = TTF_RenderText_Blended(font, msg, {255,255,255,255});
+        SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
+
+        SDL_Rect rect = { 130, 200, surface->w, surface->h };
+        SDL_RenderCopy(renderer, texture, NULL, &rect);
+
+        SDL_FreeSurface(surface);
+        SDL_DestroyTexture(texture);
+
+        SDL_Surface* promptSurface = TTF_RenderText_Blended(scoreFont, "Play again? (Y/N)", {255,255,255,255});
+        SDL_Texture* promptTexture = SDL_CreateTextureFromSurface(renderer, promptSurface);
+
+        SDL_Rect promptRect = { 280, 300, promptSurface->w, promptSurface->h };
+        SDL_RenderCopy(renderer, promptTexture, NULL, &promptRect);
+
+        SDL_FreeSurface(promptSurface);
+        SDL_DestroyTexture(promptTexture);
+
+        SDL_RenderPresent(renderer);
+        }
+    }
+
+
     //CLEANUP, put code in between this 
+    TTF_CloseFont(scoreFont);
     TTF_CloseFont(font);
     TTF_Quit();
     SDL_DestroyRenderer(renderer);
@@ -196,7 +250,7 @@ int main(int argc, char** argv) {
             }
 
             game.display(); 
-            Status finalStatus = game.status();
+             Status finalStatus = game.status();
             switch (finalStatus) {
                 case PLAYER_1_WINS:
                     std::cout << "Player 1 (X) wins!\n";

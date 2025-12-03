@@ -125,4 +125,5 @@ void Game::gameTurn() {
     current.col = newCol;
 
     currentPlayer = (currentPlayer == 1) ? 2 : 1;
-    }
+}
+

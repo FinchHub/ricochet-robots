@@ -8,5 +8,5 @@ Ricochet Robots is a two-player, turn-based game where players must navigate a b
 - `S` - Slide Down
 - `D` - Slide Right
 
-![Screenshot][screenshot.png]
+![Screenshot][./screenshot.png]
 

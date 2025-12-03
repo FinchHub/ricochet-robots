@@ -1,11 +1,17 @@
-//AI was used to refactor some of my existing code from Project 1, like
-//my extremely repetitive movement logic. It was also used to help me out
-//with getting the Player reference to work over in Game::gameTurn().
 #include <iostream>
 #include <limits>
 #include "game.h"
+#include <SDL.h>
 
-int main() {
+int main(int argc, char** argv) {
+    const int WINDOW_WIDTH = 640;
+    const int WINDOW_HEIGHT = 640;
+    
+    SDL_Window win = SDL_CreateWindow("Ricochet Robots", WINDOW_WIDTH, WINDOW_HEIGHT);
+    if (!win) {
+        std::cerr << "SDL Failed to Create Window: " << SDL_GetError() < "\n";
+    }
+
     int menuOption;
 
     std::cout << "==== OBJECTIVE ====\n"

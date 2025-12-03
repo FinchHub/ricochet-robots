@@ -48,8 +48,8 @@ int main(int argc, char** argv) {
         
         if (state == MENU) {
             //play button
-            SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
-            SDL_Rect playButton = {150, 200, 300, 100};
+            SDL_SetRenderDrawColor(renderer, 255, 255, 255, 0);
+            SDL_Rect playButton = {50, 400, 200, 100};
             SDL_RenderFillRect(renderer, &playButton);
 
 

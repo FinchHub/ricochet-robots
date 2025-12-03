@@ -1,3 +1,10 @@
+/* AI was used to hold my hand through a lot of this
+* since it's all new to me. That said, I hand-typed all the
+* code myself, tried to do it myself as much as I could,
+* and only really struggled when I had to implement
+* the different game states. Overall, this was a really fun 
+* project and was actually a lot more enjoyable than I thought
+* it would've been! Even if the game's pretty unbalanced.*/
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
 #include <SDL2/SDL_events.h>

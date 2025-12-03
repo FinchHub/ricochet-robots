@@ -1,59 +1,84 @@
-#include "Engine.h"
-#include "Connect4.h"
-
-#include <SDL2/SDL.h>
+//AI was used to refactor some of my existing code from Project 1, like
+//my extremely repetitive movement logic. It was also used to help me out
+//with getting the Player reference to work over in Game::gameTurn().
 #include <iostream>
-#include <string>
+#include <limits>
+#include "game.h"
 
-int main(int /*argc*/, char* /*argv*/[])
-{
-    try
-    {
-        Engine engine("Project03 - Connect4", 700, 700, "Ubuntu-Bold.ttf", 24, "move.wav");
-        Connect4 game;
+int main() {
+    int menuOption;
 
-        bool running = true;
-        int mouseCol = 0;
-        SDL_Event event;
+    std::cout << "==== OBJECTIVE ====\n"
+              << "This is a modified, simplified version of\n"
+              << "Ricochet Robots where each player must try\n"
+              << "to collect more chips (C) than the other player.\n"
+              << "The player with more chips wins.\n\n";
 
-        while (running)
-        {
-            while (SDL_PollEvent(&event))
-            {
-                if (event.type == SDL_QUIT) running = false;
-                else if (event.type == SDL_KEYDOWN)
-                {
-                    if (event.key.keysym.sym == SDLK_ESCAPE) running = false;
-                    else if (event.key.keysym.sym == SDLK_r) game.reset();
+    while (true) {
+        std::cout << "===== RICOCHET ROBOTS =====\n"
+                  << "1. Play\n"
+                  << "2. Exit\n"
+                  << "Make a choice (1-2): ";
+
+        if (std::cin.eof()) {
+            std::cout << "\nEOF detected. Exiting.\n";
+            return 0;
+        }
+
+        if (!(std::cin >> menuOption)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "INVALID MENU OPTION. Enter '1' or '2'.\n";
+            continue;
+        }
+
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+        if (menuOption == 1) {
+            Game game;
+
+            while (game.status() == ONGOING) {
+                game.display();
+                game.gameTurn();
+            }
+
+            game.display(); 
+            Status finalStatus = game.status();
+            switch (finalStatus) {
+                case PLAYER_1_WINS:
+                    std::cout << "Player 1 (X) wins!\n";
+                    break;
+                case PLAYER_2_WINS:
+                    std::cout << "Player 2 (O) wins!\n";
+                    break;
+                case DRAW:
+                    std::cout << "The game is a draw!\n";
+                    break;
+                default:
+                    break;
+            }
+
+            while (true) {
+                char playAgain;
+                std::cout << "\nPlay again? (Y/N): ";
+                if (!(std::cin >> playAgain)) {
+                    std::cin.clear();
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    continue;
                 }
-                else if (event.type == SDL_MOUSEMOTION)
-                {
-                    mouseCol = event.motion.x / 100;
-                    if (mouseCol >= 7) mouseCol = 6;
-                }
-                else if (event.type == SDL_MOUSEBUTTONDOWN)
-                {
-                    const Connect4::Cell currentWinner = game.checkWinner();
-                    const bool ongoing = (currentWinner == Connect4::EMPTY) && !game.isFull();
-                    if (ongoing && game.play(mouseCol)) engine.playSound();
+
+                if (playAgain == 'Y' || playAgain == 'y') {
+                    break; 
+                } else if (playAgain == 'N' || playAgain == 'n') {
+                    return 0;
                 }
             }
 
-            engine.clear({29, 100, 249, 255});
-
-            game.draw(engine, mouseCol);
-
-            engine.flip();
-            SDL_Delay(16);
+        } else if (menuOption == 2) {
+            return 0;
+        } else {
+            std::cout << "INVALID MENU OPTION. Enter '1' or '2'.\n";
         }
     }
-    catch (const std::exception& ex)
-    {
-        std::cerr << "Fatal error: " << ex.what() << std::endl;
-        return 1;
-    }
-
-    return 0;
 }
-
 

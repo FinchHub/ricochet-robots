@@ -1,0 +1,43 @@
+#pragma once
+#include <vector>
+#include "board.h"
+
+enum Status {
+    ONGOING,
+    PLAYER_1_WINS,
+    PLAYER_2_WINS,
+    DRAW
+};
+
+enum Direction {
+    UP,
+    DOWN,
+    LEFT,
+    RIGHT
+};
+
+class Player {
+public:
+    int row;
+    int col;
+    int score;
+    char icon;
+};
+
+class Game {
+private:
+    Board board;
+    Player player1;
+    Player player2;
+
+    Status gameStatus;
+    int currentPlayer;
+
+public:
+    Game();
+    virtual ~Game() = default;
+
+    Status status() const;
+    void display() const;
+    void gameTurn();
+};

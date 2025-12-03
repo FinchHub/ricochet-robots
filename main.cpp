@@ -1,10 +1,11 @@
+#include <SDL2/SDL.h>
+#include <SDL2/SDL_ttf.h>
 #include <SDL2/SDL_events.h>
 #include <SDL2/SDL_render.h>
 #include <SDL2/SDL_surface.h>
 #include <iostream>
 #include <limits>
 #include "game.h"
-#include <SDL2/SDL.h>
 
 enum ProgramState {
     MENU,
@@ -23,6 +24,17 @@ int main(int argc, char** argv) {
                                                              SDL_WINDOWPOS_CENTERED,
                                                              800, 600,
                                                              SDL_WINDOW_SHOWN);
+    
+    if (TTF_Init() != 0) {
+        std::cerr << "TTF_Init Error: " << TTF_GetError() << "\n";
+        return 1;
+    }
+
+    TTF_Font* font = TTF_OpenFont("assets/blocky.ttf", 48);
+    if (!font) {
+        std::cerr << "Font failed to load!" << TTF_GetError() << "\n";
+    }
+
 
     SDL_Renderer* renderer = SDL_CreateRenderer(
         window, -1, SDL_RENDERER_ACCELERATED
@@ -57,6 +69,7 @@ int main(int argc, char** argv) {
             SDL_SetRenderDrawColor(renderer, 255, 255, 255, 0);
             SDL_Rect exitButton = {550, 400, 200, 100};
             SDL_RenderFillRect(renderer, &exitButton);
+
 
            
             SDL_RenderPresent(renderer);

@@ -39,7 +39,16 @@ void Game::display(SDL_Renderer* renderer, TTF_Font* font) const {
     std::string player1Text = "Player 1 Score: " + std::to_string(player1.score);
     std::string player2Text = "Player 2 Score: " + std::to_string(player2.score);
  
+    std::string playerTurnPrompt = "Player " + std::to_string(currentPlayer) + "'s turn [WASD to move!]";
+    SDL_Surface* playerTurnSurface = TTF_RenderText_Blended(font, playerTurnPrompt.c_str(), {255, 255, 255, 255});
+    SDL_Texture* playerTurnTexture = SDL_CreateTextureFromSurface(renderer, playerTurnSurface);
 
+    int tw, th;
+    SDL_QueryTexture(playerTurnTexture, nullptr, nullptr, &tw, &th);
+    SDL_Rect playerTurnRect = { 180, 550, tw, th };
+    SDL_RenderCopy(renderer, playerTurnTexture, nullptr, &playerTurnRect);
+    SDL_DestroyTexture(playerTurnTexture);
+    SDL_FreeSurface(playerTurnSurface);
 
     SDL_Surface* player1Surface = TTF_RenderText_Blended(font, player1Text.c_str(), {0, 255, 0, 255});
     SDL_Texture* player1Texture = SDL_CreateTextureFromSurface(renderer, player1Surface);
@@ -47,7 +56,6 @@ void Game::display(SDL_Renderer* renderer, TTF_Font* font) const {
     SDL_Surface* player2Surface = TTF_RenderText_Blended(font, player2Text.c_str(), {0, 0, 255, 255});
     SDL_Texture* player2Texture = SDL_CreateTextureFromSurface(renderer, player2Surface);
 
-    int tw, th;
     SDL_QueryTexture(player1Texture, nullptr, nullptr, &tw, &th);
     SDL_Rect player1Rect = { 120, 510, tw, th };
     SDL_RenderCopy(renderer, player1Texture, nullptr, &player1Rect);
@@ -76,6 +84,9 @@ void Game::gameTurn() {
     //Originally declared this with an if-statement but it wouldn't let me do that.
     //Ternaries are confusing to me but it's the only way I could get it to work.
     Player& current = (currentPlayer == 1) ? player1 : player2;
+
+
+
 
     int dRow = 0, dCol = 0;
     switch (lastMove) {

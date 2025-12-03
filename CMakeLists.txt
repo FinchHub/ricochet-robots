@@ -21,3 +21,8 @@ target_link_libraries(RicochetRobots
     SDL2_ttf::SDL2_ttf
 )
 
+add_custom_command(
+    TARGET RicochetRobots POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+    ${CMAKE_SOURCE_DIR}/assets $<TARGET_FILE_DIR:RicochetRobots>/assets
+)

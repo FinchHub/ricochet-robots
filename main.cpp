@@ -25,6 +25,7 @@ int main(int argc, char** argv) {
                                                              800, 600,
                                                              SDL_WINDOW_SHOWN);
     
+    //All the stuff for loading the font
     if (TTF_Init() != 0) {
         std::cerr << "TTF_Init Error: " << TTF_GetError() << "\n";
         return 1;
@@ -32,9 +33,10 @@ int main(int argc, char** argv) {
 
     TTF_Font* font = TTF_OpenFont("assets/blocky.ttf", 48);
     if (!font) {
-        std::cerr << "Font failed to load!" << TTF_GetError() << "\n";
+        std::cerr << "Font failed to load! " << TTF_GetError() << "\n";
     }
-
+    //
+    
 
     SDL_Renderer* renderer = SDL_CreateRenderer(
         window, -1, SDL_RENDERER_ACCELERATED
@@ -44,7 +46,10 @@ int main(int argc, char** argv) {
     bool running=true;
     SDL_Event event;
 
-    while  (running) {
+
+
+
+    while (running) {
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_QUIT) {
                 running = false;
@@ -56,13 +61,37 @@ int main(int argc, char** argv) {
             int my = event.button.y;
         }
 
-        // Actual rendering for the buttons
-        
         if (state == MENU) {
+            //Title!
+            SDL_Surface* titleSurface = TTF_RenderText_Solid(font, "RICOCHET ROBOTS", {255, 255, 255, 0});
+            SDL_Texture* titleTexture = SDL_CreateTextureFromSurface(renderer, titleSurface);
+            SDL_FreeSurface(titleSurface);
+            
+            int tw, th;
+            SDL_QueryTexture(titleTexture, nullptr, nullptr, &tw, &th);
+
+            SDL_Rect titleRect = {
+                (800 - tw) / 2,
+                50,
+                tw,
+                th
+            };
+
+            SDL_RenderCopy(renderer, titleTexture, nullptr, &titleRect);
+            SDL_DestroyTexture(titleTexture);
+
             //play button
             SDL_SetRenderDrawColor(renderer, 255, 255, 255, 0);
             SDL_Rect playButton = {50, 400, 200, 100};
             SDL_RenderFillRect(renderer, &playButton);
+            
+            SDL_Surface* playSurface = TTF_RenderText_Blended(font, "Play", {255, 255, 255, 0});
+            SDL_Texture* playTexture = SDL_CreateTextureFromSurface(renderer, playSurface);
+            SDL_Rect playTextRect = {playButton.x + 60, playButton.y + 20, playSurface->w, playSurface->h};
+            SDL_RenderCopy(renderer, playTexture, NULL, &playTextRect);
+            SDL_DestroyTexture(playTexture);
+            SDL_FreeSurface(playSurface);
+            
 
 
             //Exit button
@@ -77,6 +106,8 @@ int main(int argc, char** argv) {
     }
 
     //CLEANUP, put code in between this 
+    TTF_CloseFont(font);
+    TTF_Quit();
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();

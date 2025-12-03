@@ -32,10 +32,10 @@ int main(int argc, char** argv) {
     }
 
     TTF_Font* font = TTF_OpenFont("assets/blocky.ttf", 42);
-    if (!font) {
+    TTF_Font* scoreFont = TTF_OpenFont("assets/blocky.ttf", 16);
+    if (!font || !scoreFont) {
         std::cerr << "Font failed to load! " << TTF_GetError() << "\n";
     }
-    //
     
 
     SDL_Renderer* renderer = SDL_CreateRenderer(
@@ -46,8 +46,7 @@ int main(int argc, char** argv) {
     bool running=true;
     SDL_Event event;
 
-
-
+    Game game;
 
     while (running) {
         while (SDL_PollEvent(&event)) {
@@ -73,7 +72,7 @@ int main(int argc, char** argv) {
         }
 
         if (state == MENU) {
-            //Title!
+            //Title
             SDL_Surface* titleSurface = TTF_RenderText_Solid(font, "RICOCHET ROBOTS", {255, 255, 255, 0});
             SDL_Texture* titleTexture = SDL_CreateTextureFromSurface(renderer, titleSurface);
             SDL_FreeSurface(titleSurface);
@@ -126,8 +125,9 @@ int main(int argc, char** argv) {
             SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
             SDL_RenderClear(renderer);
 
-            SDL_RenderPresent(renderer);
+            game.display(renderer, scoreFont);
 
+            SDL_RenderPresent(renderer);
         }   
     }
 
@@ -143,6 +143,9 @@ int main(int argc, char** argv) {
 
     //Code down here aint gonna work until we move it into main
 /*
+ *
+ *
+ * ******************COMPLETED********************
     int menuOption;
 
     std::cout << "==== OBJECTIVE ====\n"
@@ -170,6 +173,10 @@ int main(int argc, char** argv) {
         }
 
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+*******************************************************
+
+
+
 
         if (menuOption == 1) {
             Game game;

@@ -2,23 +2,32 @@
 #include <vector>
 #include <random>
 #include "board.h"
+#include <SDL2/SDL.h>
 
 Board::Board(int r, int c) : rows(r), cols(c), grid(r, std::vector<BoardElement>(c, EMPTY)) { }
 
-void Board::print() const {
+void Board::draw(SDL_Renderer* renderer) const {
+    const int cellSize = 62;
+    const int boardOffset = 152;
+
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < cols; ++j) {
-            char gridPiece;
+            SDL_Rect cellRect = { boardOffset + j * cellSize, i * cellSize, cellSize, cellSize };
+
             switch (grid[i][j]) {
-                case EMPTY: { gridPiece = '.'; break; }
-                case WALL: { gridPiece = '#'; break; }
-                case CHIP: { gridPiece = 'C'; break; }
-                case PLAYER_1: { gridPiece = 'X'; break; }
-                case PLAYER_2: { gridPiece = 'O'; break; }
+                case EMPTY: { SDL_SetRenderDrawColor(renderer, 220, 220, 220, 255); break; }
+                case WALL: { SDL_SetRenderDrawColor(renderer, 90, 90, 90, 50); break; }
+                case CHIP: { SDL_SetRenderDrawColor(renderer, 250, 250, 0, 1); break; }
+                case PLAYER_1: { SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255); break; }
+                case PLAYER_2: { SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255); break; }
             }
-            std::cout << gridPiece << ' ';
+
+            SDL_RenderFillRect(renderer, &cellRect);
+
+            SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+            SDL_RenderDrawRect(renderer, &cellRect);
+
         }
-        std::cout << '\n';
     }
 }
 

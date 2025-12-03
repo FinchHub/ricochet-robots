@@ -1,6 +1,7 @@
 #pragma once
 #include <vector>
 #include <iostream>
+#include <SDL2/SDL.h>
 
 enum BoardElement {
     EMPTY,
@@ -20,9 +21,8 @@ public:
     Board(int r = 8, int c = 8);
     virtual ~Board() = default;
 
-    void print() const;
+    void draw(SDL_Renderer* renderer) const;
     BoardElement getCell(int row, int col) const;
     void setCell(int row, int col, BoardElement value);
     void generateBoard();
-
 };

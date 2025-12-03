@@ -2,6 +2,8 @@
 #include <limits>
 #include <vector>
 #include <random>
+#include <SDL2/SDL.h>
+#include <SDL2/SDL_ttf.h>
 #include "game.h"
 #include "board.h"
 
@@ -31,10 +33,32 @@ Game::Game()
     board.setCell(player2.row, player2.col, PLAYER_2);
 }
 
-void Game::display() const {
-    board.print();
-    std::cout << "(X) Player 1 score: " << player1.score 
-              << "     (O) Player 2 score: " << player2.score << "\n";
+void Game::display(SDL_Renderer* renderer, TTF_Font* font) const {
+    board.draw(renderer);
+
+    std::string player1Text = "Player 1 Score: " + std::to_string(player1.score);
+    std::string player2Text = "Player 2 Score: " + std::to_string(player2.score);
+ 
+
+
+    SDL_Surface* player1Surface = TTF_RenderText_Blended(font, player1Text.c_str(), {0, 255, 0, 255});
+    SDL_Texture* player1Texture = SDL_CreateTextureFromSurface(renderer, player1Surface);
+
+    SDL_Surface* player2Surface = TTF_RenderText_Blended(font, player2Text.c_str(), {0, 0, 255, 255});
+    SDL_Texture* player2Texture = SDL_CreateTextureFromSurface(renderer, player2Surface);
+
+    int tw, th;
+    SDL_QueryTexture(player1Texture, nullptr, nullptr, &tw, &th);
+    SDL_Rect player1Rect = { 120, 510, tw, th };
+    SDL_RenderCopy(renderer, player1Texture, nullptr, &player1Rect);
+    SDL_DestroyTexture(player1Texture);
+    SDL_FreeSurface(player1Surface);
+
+    SDL_QueryTexture(player2Texture, nullptr, nullptr, &tw, &th);
+    SDL_Rect player2Rect = { 435, 510, tw, th };
+    SDL_RenderCopy(renderer, player2Texture, nullptr, &player2Rect);
+    SDL_DestroyTexture(player2Texture);
+    SDL_FreeSurface(player2Surface);
 }
 
 Status Game::status() const {

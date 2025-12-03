@@ -38,6 +38,6 @@ public:
     virtual ~Game() = default;
 
     Status status() const;
-    void display() const;
+    void display(SDL_Renderer* renderer, TTF_Font* font) const;
     void gameTurn();
 };

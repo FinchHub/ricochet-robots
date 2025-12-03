@@ -77,31 +77,12 @@ void Game::gameTurn() {
     //Ternaries are confusing to me but it's the only way I could get it to work.
     Player& current = (currentPlayer == 1) ? player1 : player2;
 
-    char moveDirection;
-    std::string input;
-    do {
-        std::cout << "Player " << currentPlayer << " "
-                  << (currentPlayer == 1 ? 'X' : 'O')
-                  << ": Select a direction (W/A/S/D): ";
-        std::getline(std::cin, input);
-
-        if (input.empty()) continue;  // user just hit enter
-        moveDirection = std::toupper(input[0]); // only take the first char
-    } while (moveDirection != 'W' && moveDirection != 'A' &&
-             moveDirection != 'S' && moveDirection != 'D');
-
-    //My original movement logic was extremely dense. I used AI this time
-    //around to help me refactor it.
     int dRow = 0, dCol = 0;
-
-    switch (moveDirection) {
-        case 'W': dRow = -1; break;
-        case 'A': dCol = -1; break;
-        case 'S': dRow = 1; break;
-        case 'D': dCol = 1; break;
-        default:
-            std::cout << "Invalid direction!\n";
-            return;
+    switch (lastMove) {
+        case UP: dRow = -1; break;
+        case LEFT: dCol = -1; break;
+        case DOWN: dRow = 1; break;
+        case RIGHT: dCol = 1; break;
     }
 
     int newRow = current.row;
@@ -133,4 +114,4 @@ void Game::gameTurn() {
     current.col = newCol;
 
     currentPlayer = (currentPlayer == 1) ? 2 : 1;
-}
+    }

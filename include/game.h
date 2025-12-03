@@ -32,6 +32,7 @@ private:
 
     Status gameStatus;
     int currentPlayer;
+    Direction lastMove;
 
 public:
     Game();
@@ -39,5 +40,6 @@ public:
 
     Status status() const;
     void display(SDL_Renderer* renderer, TTF_Font* font) const;
+    void moveDir(Direction dir) { lastMove = dir; }
     void gameTurn();
 };

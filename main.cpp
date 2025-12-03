@@ -53,6 +53,15 @@ int main(int argc, char** argv) {
             if (event.type == SDL_QUIT) {
                 running = false;
             }
+            if (event.type == SDL_KEYDOWN) {
+                switch (event.key.keysym.sym) {
+                    case SDLK_w: game.moveDir(UP); break;
+                    case SDLK_a: game.moveDir(LEFT); break;
+                    case SDLK_s: game.moveDir(DOWN); break;
+                    case SDLK_d: game.moveDir(RIGHT); break;
+                }
+                game.gameTurn();
+            }
         }
 
         if (state == MENU && event.type == SDL_MOUSEBUTTONDOWN) {

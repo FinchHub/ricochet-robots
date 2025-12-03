@@ -1,16 +1,18 @@
 #include <iostream>
 #include <limits>
 #include "game.h"
-#include <SDL.h>
+#include <SDL2/SDL.h>
 
 int main(int argc, char** argv) {
     const int WINDOW_WIDTH = 640;
     const int WINDOW_HEIGHT = 640;
     
-    SDL_Window win = SDL_CreateWindow("Ricochet Robots", WINDOW_WIDTH, WINDOW_HEIGHT);
-    if (!win) {
-        std::cerr << "SDL Failed to Create Window: " << SDL_GetError() < "\n";
+    if (SDL_Init(SDL_INIT_EVERYTHING) != 0) {
+        printf("Error Initializing SDL: %s\n", SDL_GetError());
     }
+    SDL_Window* win = SDL_CreateWindow("Ricochet Robots", SDL_WINDOWPOS_CENTERED,
+                                                          SDL_WINDOWPOS_CENTERED,
+                                                          1000, 1000, 0);
 
     int menuOption;
 
